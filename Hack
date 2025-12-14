@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulation d’alertes — FICTION</title>
+  <style>
+    body {
+      margin: 0; font-family: Arial, Helvetica, sans-serif; background: #0b0b0b; color: #f2f2f2;
+    }
+    .banner {
+      background: #ffd400; color: #000; padding: 10px; text-align: center; font-weight: bold;
+    }
+    .container { padding: 24px; max-width: 900px; margin: auto; }
+    .alert {
+      border: 2px solid #ff2b2b; border-radius: 12px; padding: 18px; margin: 16px 0;
+      box-shadow: 0 0 20px rgba(255,43,43,.35);
+      animation: pulse 1.2s infinite;
+    }
+    .alert h2 { margin: 0 0 8px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 12px; }
+    button {
+      padding: 12px 14px; border-radius: 10px; border: none; cursor: pointer; font-weight: bold;
+    }
+    .start { background: #ff2b2b; color: #fff; }
+    .stop { background: #2ecc71; color: #000; }
+    .mute { background: #3498db; color: #fff; }
+    .screen {
+      background: #000; border-radius: 16px; padding: 16px; min-height: 180px; position: relative;
+      overflow: hidden; border: 1px solid #333;
+    }
+    .flash { position:absolute; inset:0; background:#ff0000; opacity:0; animation: flash 1s infinite; pointer-events:none; }
+    .log { font-family: Consolas, monospace; font-size: 14px; }
+    .footer { opacity: .7; font-size: 12px; margin-top: 16px; }
+    @keyframes pulse { 0%{transform:scale(1)} 50%{transform:scale(1.01)} 100%{transform:scale(1)} }
+    @keyframes flash { 0%{opacity:0} 50%{opacity:.25} 100%{opacity:0} }
+  </style>
+</head>
+<body>
+  <div class="banner">⚠️ SIMULATION / FICTION — Ceci est une démonstration visuelle et sonore. Aucun vrai piratage.</div>
+  <div class="container">
+    <div class="alert">
+      <h2>Centre de contrôle — Démo</h2>
+      <p>Interface fictive d’alertes (sons + messages) pour un projet créatif (film, jeu, Halloween).</p>
+    </div>
+
+    <div class="grid">
+      <button class="start" onclick="startSim()">Démarrer les alertes</button>
+      <button class="stop" onclick="stopSim()">Arrêter</button>
+      <button class="mute" onclick="toggleMute()">Son ON/OFF</button>
+    </div>
+
+    <div class="screen" id="screen">
+      <div class="flash" id="flash"></div>
+      <div class="log" id="log"></div>
+    </div>
+
+    <div class="footer">Les messages ci‑dessous sont volontairement dramatiques mais restent clairement fictifs.</div>
+  </div>
+
+  <audio id="siren" loop>
+    <source src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABAAZGF0YQAAAAA=" type="audio/wav">
+  </audio>
+
+  <script>
+    const lines = [
+      "[SIM] Alerte critique détectée…",
+      "[SIM] Protocoles fictifs engagés",
+      "[SIM] Accès non autorisé — SCÉNARIO",
+      "[SIM] Confinement virtuel activé",
+      "[SIM] Analyse en cours…",
+      "[SIM] Ceci est une simulation"
+    ];
+    let i = 0, timer = null, muted = false;
+    const log = document.getElementById('log');
+    const siren = document.getElementById('siren');
+    const flash = document.getElementById('flash');
+
+    function addLine() {
+      const p = document.createElement('div');
+      p.textContent = lines[i % lines.length];
+      log.appendChild(p);
+      log.scrollTop = log.scrollHeight;
+      i++;
+    }
+
+    function startSim() {
+      if (timer) return;
+      addLine();
+      timer = setInterval(addLine, 700);
+      flash.style.display = 'block';
+      if (!muted) siren.play().catch(()=>{});
+    }
+
+    function stopSim() {
+      clearInterval(timer); timer = null;
+      flash.style.display = 'none';
+      siren.pause(); siren.currentTime = 0;
+      addLine();
+    }
+
+    function toggleMute() {
+      muted = !muted;
+      if (muted) { siren.pause(); } else if (timer) { siren.play().catch(()=>{}); }
+    }
+  </script>
+</body>
+</html>
